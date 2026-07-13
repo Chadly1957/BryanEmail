@@ -53,7 +53,7 @@ function BlockBody({ block }: { block: Block }) {
       );
 
     case "spacer":
-      return <div style={{ height: block.height }} />;
+      return <div style={{ height: block.height, backgroundColor: block.color || "#ffffff" }} />;
 
     case "divider":
       return (

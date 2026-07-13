@@ -24,6 +24,54 @@ function AlignSelect({ value, onChange }: { value: string; onChange: (v: string)
   );
 }
 
+type EyeDropperCtor = new () => { open: () => Promise<{ sRGBHex: string }> };
+
+function ColorField({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const eyeDropperSupported = typeof window !== "undefined" && "EyeDropper" in window;
+
+  const pickColor = async () => {
+    const EyeDropper = (window as unknown as { EyeDropper?: EyeDropperCtor }).EyeDropper;
+    if (!EyeDropper) return;
+    try {
+      const result = await new EyeDropper().open();
+      onChange(result.sRGBHex);
+    } catch {
+      // user cancelled the pick
+    }
+  };
+
+  return (
+    <Field label={label}>
+      <div className="flex gap-1.5">
+        <input
+          type="color"
+          className="h-9 w-full rounded-md border border-gray-300 p-1"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
+        {eyeDropperSupported && (
+          <button
+            type="button"
+            onClick={pickColor}
+            title="Pick a color from your screen"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-gray-300 text-base leading-none hover:bg-gray-50"
+          >
+            💧
+          </button>
+        )}
+      </div>
+    </Field>
+  );
+}
+
 function PaddingFields({
   block,
   onChange,
@@ -155,14 +203,21 @@ function BlockFields({
 
     case "spacer":
       return (
-        <Field label="Height (px)">
-          <input
-            type="number"
-            className={inputClass}
-            value={block.height}
-            onChange={(e) => onChange({ height: Number(e.target.value) })}
+        <div className="grid grid-cols-2 gap-2">
+          <Field label="Height (px)">
+            <input
+              type="number"
+              className={inputClass}
+              value={block.height}
+              onChange={(e) => onChange({ height: Number(e.target.value) })}
+            />
+          </Field>
+          <ColorField
+            label="Color"
+            value={block.color}
+            onChange={(color) => onChange({ color })}
           />
-        </Field>
+        </div>
       );
 
     case "divider":

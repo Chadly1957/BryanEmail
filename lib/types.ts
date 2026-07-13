@@ -27,6 +27,7 @@ export interface ImageBlock extends BaseBlock {
 export interface SpacerBlock extends BaseBlock {
   type: "spacer";
   height: number;
+  color: string;
 }
 
 export interface DividerBlock extends BaseBlock {
@@ -83,7 +84,7 @@ export function createBlock(type: BlockType, id: string): Block {
         align: "center",
       };
     case "spacer":
-      return { ...base, type, height: 20, paddingTop: 0, paddingBottom: 0 };
+      return { ...base, type, height: 20, paddingTop: 0, paddingBottom: 0, color: "#ffffff" };
     case "divider":
       return { ...base, type, color: "#dddddd", thickness: 1 };
     case "html":

@@ -37,7 +37,8 @@ function renderBlock(block: Block, containerWidth: number): string {
     }
 
     case "spacer": {
-      return `<tr><td style="font-size:0;line-height:0;height:${block.height}px;" height="${block.height}">&nbsp;</td></tr>`;
+      const color = block.color || "#ffffff";
+      return `<tr><td style="font-size:0;line-height:0;height:${block.height}px;background-color:${color};" height="${block.height}" bgcolor="${color}">&nbsp;</td></tr>`;
     }
 
     case "divider": {
