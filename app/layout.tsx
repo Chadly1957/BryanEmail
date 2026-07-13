@@ -5,8 +5,8 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Mail",
-  description: "Business email client",
+  title: "Email Template Builder",
+  description: "Drag-and-drop email template builder with HTML export",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
